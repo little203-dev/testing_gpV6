@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#07080b">
+<title>Live Advisor</title>
+
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+
+
+<section class="section">
+  <div class="section-title">
+    <span>Hero Cards</span>
+    
+  </div>
+
+  <div class="hero-row" id="editHeroBtn">
+    <div class="mini-card" id="heroCardA">A♠</div>
+    <div class="mini-card red" id="heroCardB">K♦</div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-title">
+    <span>Board</span>
+    
+  </div>
+
+  <div class="board-row" id="editBoardBtn">
+    <div class="mini-card board-card">Q♣</div>
+    <div class="mini-card board-card red">J♥</div>
+    <div class="mini-card board-card">7♠</div>
+    <div class="mini-card board-card empty">+</div>
+    <div class="mini-card board-card empty">+</div>
+  </div>
+</section>
+
+<section class="input-section">
+  <label>Your Stack</label>
+
+  <div class="stepper">
+    <button id="stackMinus">−</button>
+    <div id="stackValue">25 BB</div>
+    <button id="stackPlus">+</button>
+  </div>
+</section>
+
+
+<section class="input-section">
+  <label>Position</label>
+
+  <div class="stepper">
+    <button id="posPrev">−</button>
+    <div id="positionValue">BTN</div>
+    <button id="posNext">+</button>
+  </div>
+</section>
+
+<section class="input-section">
+  <label>Pot</label>
+
+  <div class="stepper">
+    <button id="potMinus">−</button>
+    <div id="potValue">6 BB</div>
+    <button id="potPlus">+</button>
+  </div>
+</section>
+
+<section class="input-section">
+  <label>To Call</label>
+
+  <div class="stepper">
+    <button id="callMinus">−</button>
+    <div id="callValue">2 BB</div>
+    <button id="callPlus">+</button>
+  </div>
+</section>
+
+</div>
+
+<div class="bottom-sheet">
+
+  <div class="sheet-grab"></div>
+
+  <div class="action">CALL</div>
+
+  <div class="metrics">
+    <div class="metric green">EQ 47%</div>
+    <div class="metric">Pot Odds 25%</div>
+    <div class="metric">+0.82 EV</div>
+    <div class="metric">Strong</div>
+  
+<div class="analysis">
+
+  <div class="analysis-grid">
+
+    <div class="analysis-card">
+      <div class="analysis-label">Confidence</div>
+      <div class="analysis-value">High</div>
+    </div>
+
+    <div class="analysis-card">
+      <div class="analysis-label">Outs</div>
+      <div class="analysis-value">8</div>
+    </div>
+
+    <div class="analysis-card">
+      <div class="analysis-label">EV</div>
+      <div class="analysis-value green">+0.82 BB</div>
+    </div>
+
+    <div class="analysis-card">
+      <div class="analysis-label">Risk</div>
+      <div class="analysis-value">Medium</div>
+    </div>
+
+  </div>
+
+  
+<div class="quick-row">
+<div class="quick-pill">Tournament Survival</div>
+<div class="quick-pill">Villain Loose</div>
+<div class="quick-pill">BTN vs BB</div>
+<div class="quick-pill">Range Advantage</div>
+</div>
+
+<div class="koru-panel">
+
+<div class="koru-title">KORU ANALYSIS</div>
+
+<div class="koru-item">
+<span>Range Interaction</span>
+<strong>Favors Hero</strong>
+</div>
+
+<div class="koru-item">
+<span>Nut Advantage</span>
+<strong>Moderate</strong>
+</div>
+
+<div class="koru-item">
+<span>Fold Equity</span>
+<strong>31%</strong>
+</div>
+
+<div class="koru-item">
+<span>ICM Pressure</span>
+<strong>Medium</strong>
+</div>
+
+<div class="koru-item">
+<span>Bluff Catch Quality</span>
+<strong>Strong</strong>
+</div>
+
+<div class="koru-item">
+<span>Villain Tendencies</span>
+<strong>Overfold River</strong>
+</div>
+
+<div class="koru-item">
+<span>Preferred Line</span>
+<strong>Call → Evaluate Turn</strong>
+</div>
+
+</div>
+
+
+</div>
+
+
+</div>
+
+<!-- MULTI CARD PICKER -->
+
+<div class="overlay hidden" id="pickerOverlay">
+
+  <div class="glass-picker">
+
+    <div class="picker-head">
+      <div>
+        <div class="picker-label">LIVE INPUT</div>
+        <h2 id="pickerTitle">Hero Cards</h2>
+      </div>
+
+      <button class="close-btn" id="closePicker">Done</button>
+    </div>
+
+    <div class="picker-cards" id="pickerCards"></div>
+
+    <div class="picker-area">
+
+      <div class="wheel-grid" id="rankGrid"></div>
+
+      <div class="suit-row">
+        <button class="suit-btn black">♠</button>
+        <button class="suit-btn red">♥</button>
+        <button class="suit-btn red">♦</button>
+        <button class="suit-btn black">♣</button>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
